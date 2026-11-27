@@ -2,11 +2,11 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const T=path.resolve(__dirname,'..');const F=f=>'file://'+T+'/node_modules/@fontsource/'+f;
 const logo=fs.readFileSync(T+'/logo.svg','utf8');
 const P=[
- {slug:'elementor',kicker:'For Elementor',name:'Bright Addons Pro',price:'$10',lt:'$30',accent:'#FFD66B',
+ {slug:'elementor',kicker:'For Elementor',name:'Bright Addons Pro',price:'$16',lt:'',accent:'#FFD66B',
   items:['56 free + 98 Pro widgets','Theme Builder and Popup Builder','WooCommerce Builder and Mega Menu']},
- {slug:'blocks',kicker:'For the block editor',name:'Bright Addons Blocks Pro',price:'$10',lt:'$30',accent:'#7EF0B0',
+ {slug:'blocks',kicker:'For the block editor',name:'Bright Addons Blocks Pro',price:'$16',lt:'',accent:'#7EF0B0',
   items:['161 blocks (99 Pro + 62 free)','10 Pro effects for every block','Theme Templates and block popups']},
- {slug:'woocommerce',kicker:'For WooCommerce',name:'Bright Addons for WooCommerce Pro',price:'$14.50',lt:'$44.50',accent:'#FF9EC4',
+ {slug:'woocommerce',kicker:'For WooCommerce',name:'Bright Addons for WooCommerce Pro',price:'$30',lt:'',accent:'#FF9EC4',
   items:['28 store modules','Wishlist, Swatches and Side Cart','Gift Cards and Abandoned Cart Recovery']},
 ];
 const css=(w,h,sq)=>`
@@ -32,7 +32,7 @@ const html=(p,w,h,sq)=>`<html><head><style>${css(w,h,sq)}</style></head><body><d
 <div class="ring" style="width:700px;height:700px;right:-260px;top:-300px"></div><div class="ring" style="width:420px;height:420px;left:-180px;bottom:-240px"></div>
 <div class="logo">${logo}</div><br><div class="bf">BLACK FRIDAY</div>
 <div class="k">${p.kicker}</div><h1>${p.name}</h1>
-<div class="p">From <em>${p.price}</em> a year<small>lifetime from ${p.lt}</small></div>
+<div class="p">From <em>${p.price}</em> a year</div>
 <ul>${p.items.map(i=>'<li>'+i+'</li>').join('')}</ul>
 <div class="tag"><b>50%</b><span>OFF</span></div>
 <div class="foot"><span>Ends 30 November · No code needed</span><b>brightaddons.com</b></div></div></body></html>`;
